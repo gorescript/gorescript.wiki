@@ -1,0 +1,48 @@
+## Guides
+
+### **How to run the development version of gorescript (/src folder)**
+
+1. Download the assets zip from **[here](http://goo.gl/FDqYXh)**.
+2. Unpack it into **/src/game**. You'll now have the **/src/game/assets** folder.
+3. Install a local web server (IIS, Apache, etc) or use a distribution like XAMPP. Make sure you add **.ogg** and **.woff** as MIME types.
+4. Let's say your web server address is **"localhost"** and you mapped gorescript to a folder 
+**"localhost/gorescript"** on it. Then you need to run it from **"localhost/gorescript/src/game"**.
+
+### **How to build and run gorescript (/build folder)**
+
+1. Follow all the steps from the development version guide above.
+2. Install **node.js**.
+3. Open a command line window, go to the folder where you cloned the gorescript repository.
+4. Run the following commands:
+
+```
+npm install
+npm install grunt-cli -g
+grunt
+```
+
+If everything went well, you should now have a **/build** folder next to the existing **/src** folder. 
+
+So if you run the development version of gorescript from **"localhost/gorescript/src/game"**, you can now run the built version of the game from **"localhost/gorescript/build"**.
+
+### **How to configure the save server for the map/voxel editors**
+
+While gorescript is entirely a client-side application (it has no server-side code), the map and voxel editors use a small server-side script for saving maps and voxel meshes to your harddrive. This is simply to make editing and saving map/voxel files quicker.
+
+The map editor can be accessed from **/src/map-editor**. The voxel editor can be accessed from **/src/voxel-editor**.
+
+The editors have a **"Save map"** (map editor) and **"Export to server"** (voxel editor) button on the right-hand menu. For this to work properly, you need to be running a node.js server locally. The editors expect this to be at **"../../../node/urlrewrite/server"**, so if you're running, let's say, the map editor from **"localhost/gorescript/src/map-editor"**, then the node server should be at **"localhost/node/urlrewrite/server"**.
+
+I personally use [iisnode](https://github.com/tjanczuk/iisnode) to run a node.js server. It's nice because it lets IIS manage the server, so you don't need to start it manually. Read the documentation there on how to install it.
+
+After installing it, you should be able to access it at **"localhost/node"**. Open IIS Manager and under the web site you're using (e.g. **Default Web Site**), change the physical path of the **node** application to the **server** subfolder of the folder where you cloned the gorescript repository.
+
+For example, if you cloned it to **C:\gorescript**, the physical path should be **C:\gorescript\src\server**.
+
+You should now be able to access the gorescript server script at **"http://localhost/node/urlrewrite/server"**. If everything went well, accessing it should display the following text only:
+
+```
+what
+```
+
+And you should now be able to use the save/export editor buttons, which will save maps to **/src/game/assets/maps** and voxel meshes to **/src/game/assets/voxel-meshes**, respectively.
