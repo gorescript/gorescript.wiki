@@ -1,3 +1,5 @@
+**Disclaimer:** Due to time constraints, these guides are by no means extensive. You'll have to figure out quite a bunch of stuff on your own.
+
 ### **How to run the development version of gorescript (/src folder)**
 
 1. Download the assets zip from **[here](http://goo.gl/FDqYXh)**.
@@ -44,3 +46,45 @@ what
 ```
 
 And you should now be able to use the save/export editor buttons, which will save maps to **/src/game/assets/maps** and voxel meshes to **/src/game/assets/voxel-meshes**, respectively.
+
+### **How to use the map editor**
+
+Take a look [here](http://timeinvariant.com/gorescript/#tools) for a short description of each editor.
+
+A very basic workflow for the map editor is as follows:
+
+1. Use the default empty map or click on **Import map** to import an existing map (these can be found in **/src/game/assets/maps**).
+
+2. While in segment mode (radio button from right-hand menu), draw segments to create polygons. Hold down the middle mouse button to move. Use the scroll wheel to zoom.
+
+3. Select these segments and click **Convert selected segments to sectors**.
+
+4. Switch to sector mode to modify sector floor/ceiling heights, textures, flag door/elevator sectors etc.
+
+5. Go back to segment mode and click **Regenerate sides** to generate walls from sectors. Be sure to this after any change you make in sector mode.
+
+6. Use entity mode to add monsters/weapons/items. Make sure to select them and click **Compute Y for selected entities** to calculate their starting height (otherwise your entities may be spawned underground or above the ceiling).
+
+7. Click **Save map** to save changes (assuming you configured the save server properly, see guide above).
+
+### **How to use the map editor**
+
+Take a look [here](http://timeinvariant.com/gorescript/#tools) for a short description of each editor.
+
+A very basic workflow for the voxel editor is as follows:
+
+1. Use the default 8-voxel cube or click on **Import voxel mesh** to import an existing voxel mesh (these can be found in **/src/game/assets/voxel-meshes**).
+
+2. Use the palette on the right-hand menu to pick/change colors and flag glow colors.
+
+3. Hold down the middle mouse button to rotate the mesh. Use the scroll wheel to zoom.
+
+4. Hover the mouse cursor over any part of the mesh such that the cursor cube turns green. Left-click to place a new voxel at the current location, right-click to remove it.
+
+5. Click **Save voxel mesh** to save changes (assuming you configured the save server properly, see guide above). The voxel editor uses a file format separate from the mesh format gorescript uses. Clicking this button will only save the voxel mesh (intermediary format) to **/src/game/assets/voxel-meshes** (assuming you configured the save server properly, see guide above).
+
+6. To actually export the mesh to be used ingame, click **Export to OBJ (with .js extension)**. This will trigger a download of a zip archive. In this archive you'll find three files. For example, if the voxel mesh is called **"thing"**:
+
+* **thing.js**: a standard OBJ file with the extension modified to .js, to be copied to **/src/game/assets/meshes**
+* **thing.png**: an image with the color palette used, to be copied to **/src/game/assets/textures**
+* **thing_glow.png**: another image, a glowmap, to be copied to **/src/game/assets/textures** as well
