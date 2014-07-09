@@ -1,5 +1,3 @@
-## Guides
-
 ### **How to run the development version of gorescript (/src folder)**
 
 1. Download the assets zip from **[here](http://goo.gl/FDqYXh)**.
