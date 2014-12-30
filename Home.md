@@ -2,7 +2,7 @@
 
 ### **How to run the development version of gorescript (/src folder)**
 
-1. Download the assets zip from **[here](http://goo.gl/FDqYXh)**.
+1. Download the assets zip from **[here](https://github.com/timeinvariant/gorescript/releases)**.
 2. Unpack it into **/src/game**. You'll now have the **/src/game/assets** folder.
 3. Install a local web server (IIS, Apache, etc) or use a distribution like XAMPP. Make sure you add **.ogg** and **.woff** as MIME types.
 4. Let's say your web server address is **"localhost"** and you mapped gorescript to a folder 
